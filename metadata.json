@@ -1,0 +1,5 @@
+{
+  "name": "Recherche Entreprises France",
+  "description": "Outil de recherche d'entreprises et associations françaises par localisation, activité NAF et dirigeants avec export Excel.",
+  "requestFramePermissions": []
+}
