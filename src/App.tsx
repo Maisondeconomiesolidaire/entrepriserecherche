@@ -23,6 +23,11 @@ export default function App() {
   const [exportProgress, setExportProgress] = useState(null);
   const [lastSearchParams, setLastSearchParams] = useState(null);
   const [lastEndpoint, setLastEndpoint] = useState('');
+
+  // États pour l'authentification
+  const [password, setPassword] = useState('');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authError, setAuthError] = useState('');
  
   const searchCompanies = async (currentPage = 1) => {
     if (!location && !nafCode && !nomPersonne && !prenomsPersonne) {
@@ -219,7 +224,39 @@ export default function App() {
     searchCompanies(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
- 
+
+  const handleLogin = () => {
+    if (password === 'Prairie60650') {
+      setIsAuthenticated(true);
+    } else {
+      setAuthError('Mot de passe incorrect');
+    }
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="bg-white p-8 rounded-2xl shadow-lg max-w-md w-full">
+          <h2 className="text-2xl font-bold text-center mb-6">Accès protégé</h2>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Entrez le mot de passe"
+            className="w-full p-3 border border-slate-300 rounded-lg mb-4"
+          />
+          <button
+            onClick={handleLogin}
+            className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700"
+          >
+            Se connecter
+          </button>
+          {authError && <p className="text-red-500 mt-4">{authError}</p>}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans p-4 md:p-8">
       <div className="max-w-4xl mx-auto space-y-6">
